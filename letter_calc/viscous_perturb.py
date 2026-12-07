@@ -54,6 +54,7 @@ if __name__ == "__main__":
         ("Visc Gauss lat x=0",            "lattice", [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2, **vbase)) for f in fs]),
         ("Visc Gauss lat x=1/3 (t0~R)",   "lattice", [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2 * (f / 1.18)**(1/3), tau0=0.6 * (f / 1.18)**(1/3), **vbase)) for f in fs]),
         ("Visc Gauss lat x=-0.05",        "lattice", [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2 * (f / 1.18)**(-0.05), **vbase)) for f in fs]),
+        ("Visc Gauss lat x=+0.05",        "lattice", [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2 * (f / 1.18)**(+0.05), **vbase)) for f in fs]),
         ("Visc Gauss c25 x=0",            "c025",    [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2, **vbase)) for f in fs]),
         ("Visc Gauss c25 x=1/3 (t0~R)",   "c025",    [(f, dict(Tf=0.14, profile="gauss", R0_gauss=3.2 * (f / 1.18)**(1/3), tau0=0.6 * (f / 1.18)**(1/3), **vbase)) for f in fs]),
     ]
