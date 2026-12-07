@@ -36,12 +36,14 @@ letter_calc/               viscous and (2+1)D calculations
   analyze_fluct2d.py       regressions over the 108 events -> fluct2d_summary.json
   verify_lifetime.py       numerical check of the lifetime relation (Supplement Table I)
   dynamical_fo_estimate.py temperature exponent of the hadron-gas density (Supplement Sec. VI)
+  tf_feedback.py           self-consistent freeze-out-temperature drift (Supplement Sec. VI)
 glauber/                   Monte Carlo Glauber initial states
   mcg.py                   event generator (TRENTo-like reduced thickness, Gamma-weighted nucleons)
   analysis.py              population correlations x_R, x_Q with bootstrap uncertainties
   events/                  25 000 initial states (b < 0.6 fm) for each deposition model
 paper/
   make_figures.py          Figs. 1 and 2 of the Letter -> paper/figs/
+  make_eos_figure.py       Supplement Fig. S1 (c_s^2 of the equations of state) -> paper/figs/
   build_tables.py          numbers of Supplement Tables II-IV and Sec. VI, read from the stored results
 ```
 
@@ -61,19 +63,21 @@ make
 This reproduces every figure and table from the stored results in about two minutes, without compiling anything:
 
 - `make analysis` reruns the event-by-event regressions (`letter_calc/fluct2d_summary.json`).
-- `make figures` writes Figs. 1 and 2 to `paper/figs/` (PDF and PNG).
+- `make figures` writes Figs. 1 and 2 of the Letter and Fig. S1 of the Supplement to `paper/figs/` (PDF and PNG).
 - `make tables` prints Supplement Tables I–IV, the Sec. VI numbers, and the Glauber $x_R$, $x_Q$.
 
 | Result | Script | Input |
 |---|---|---|
 | Fig. 1 | `paper/make_figures.py` | `hydro/cscan.json`, `hydro/lscan.json`, `letter_calc/viscous1d_results.json` |
 | Fig. 2 | `paper/make_figures.py` | analytic, with the CMS knee parameters and $\langle p_T\rangle$ slope |
+| Supplement Fig. S1 | `paper/make_eos_figure.py` | `hydro/eos.py` |
 | Supplement Table I | `letter_calc/verify_lifetime.py` | runs (1+1)D hydrodynamics directly (about 1 min) |
 | Supplement Table II | `paper/build_tables.py` | `hydro/cscan.json`, `hydro/lscan.json` |
 | Supplement Table III | `paper/build_tables.py` | `letter_calc/viscous1d_results.json` |
 | Supplement Table IV | `paper/build_tables.py` | `letter_calc/fluct2d_summary.json` |
 | Supplement Sec. VI (impact-parameter scans, expansion-rate slope) | `paper/build_tables.py` | `letter_calc/bscan2d*.json`, `hydro/lscan.json` |
 | Supplement Sec. VI (hadron-gas exponent $\gamma$) | `letter_calc/dynamical_fo_estimate.py` | – |
+| Supplement Sec. VI (freeze-out feedback term $(\partial\ln\theta_f/\partial\ln T_f)_N$) | `letter_calc/tf_feedback.py` | runs (1+1)D hydrodynamics directly (about 1 min) |
 | Initial-state $x_R$, $x_Q$ (Supplement Sec. V) | `glauber/analysis.py` | `glauber/events/*.npy` |
 
 The $x_R$ and $x_Q$ values printed by `glauber/analysis.py` are entered in `POP_STATS` of `letter_calc/analyze_fluct2d.py`.
