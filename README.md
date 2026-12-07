@@ -124,11 +124,3 @@ If you use these codes, please cite the Letter:
   year          = "2026"
 }
 ```
-
-## Acknowledgments
-
-This work was supported by the National Research, Development and Innovation Office (NKFIH) of Hungary under grants 2026-4.1.1-MISSZIÓK-2026-00005 and NKKP ADVANCED 152097. The AI assistants Claude Opus 5.5 (Anthropic) and Gemini 4 Neon (Google) were used for assistance with the numerical code. The author verified all results.
-
-## Contact
-
-Máté Csanád, ELTE Eötvös Loránd University, Budapest — csanad@elte.hu
