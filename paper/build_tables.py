@@ -1,6 +1,5 @@
-"""Print and cross-check the numbers quoted in the Supplemental Material from the saved checkpoints
-(Tables II-IV, the theta_f slope and the below-the-knee b-scans of Sec. VI).
-Run from anywhere:  python3 paper/build_tables.py [REPO_ROOT]
+"""Print and cross-check every number quoted in prl_v7/supplement.tex from the saved checkpoints.
+Run:  python3 prl_v7/build_tables.py [PROJECT_ROOT]
 """
 import os
 import sys
@@ -81,6 +80,7 @@ for k in [
     "Visc + Tf drift -0.05",
     "Visc Gauss lat x=0",
     "Visc Gauss lat x=-0.05",
+    "Visc Gauss lat x=+0.05",
     "Visc Gauss lat x=1/3 (t0~R)",
 ]:
     r = V[k]
